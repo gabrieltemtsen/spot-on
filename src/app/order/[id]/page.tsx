@@ -8,7 +8,8 @@ import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/store/cart";
 import { formatPrice } from "@/lib/menu";
-import { CheckCircle2, Clock, ChefHat, PackageCheck, Bike, XCircle, Loader2, RotateCcw, Banknote, AlertCircle, Phone, Star, ListOrdered, ChevronDown } from "lucide-react";
+import { DEFAULT_HELP_PHONE, getWhatsAppHelpUrl } from "@/lib/support";
+import { CheckCircle2, Clock, ChefHat, PackageCheck, Bike, XCircle, Loader2, RotateCcw, Banknote, AlertCircle, Phone, MessageCircle, Star, ListOrdered, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
@@ -194,6 +195,17 @@ export default function OrderPage() {
                       ? "We couldn't verify your transfer. Please contact us for help."
                       : `We received your transfer from ${order.paymentBank ?? "your bank"}. We'll confirm shortly and start preparing your order.`}
                   </p>
+                  {order.paymentStatus === "rejected" && (
+                    <a
+                      href={getWhatsAppHelpUrl(`Hi Spot-On! I need help verifying my bank transfer for order ${order.orderNumber}.`, settings?.businessPhone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Chat Help Line on WhatsApp ({settings?.businessPhone?.trim() || DEFAULT_HELP_PHONE})
+                    </a>
+                  )}
                   {order.paymentStatus !== "confirmed" && order.paymentStatus !== "rejected" && (
                     <div className="mt-3 bg-black/20 rounded-xl p-3 text-xs text-gray-400 space-y-1">
                       {settings?.bankAccountNumber && <p>Account: <span className="text-white font-mono">{settings.bankAccountNumber}</span> · {settings.bankName}</p>}
@@ -231,12 +243,27 @@ export default function OrderPage() {
 
             {/* ── Support Info ─────────────────── */}
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center space-y-2">
-              <Phone className="w-8 h-8 text-green-400 mb-1" />
+              <MessageCircle className="w-8 h-8 text-[#25D366] mb-1" />
               <h2 className="text-white font-bold">Need help with your order?</h2>
-              <p className="text-gray-400 text-sm">Call our support line for updates or questions.</p>
-              <a href={`tel:${settings?.businessPhone || ""}`} className="px-6 py-2 rounded-full bg-white/10 text-white font-semibold mt-2 hover:bg-white/20 transition-colors">
-                {settings?.businessPhone || "Support Line"}
-              </a>
+              <p className="text-gray-400 text-sm">Reach our help line on WhatsApp for quick updates or assistance.</p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a
+                  href={getWhatsAppHelpUrl(`Hi Spot-On! I need help with my order ${order.orderNumber}.`, settings?.businessPhone)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp {settings?.businessPhone?.trim() || DEFAULT_HELP_PHONE}
+                </a>
+                <a
+                  href={`tel:${settings?.businessPhone?.trim() || DEFAULT_HELP_PHONE}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 text-white font-semibold hover:bg-white/20 transition-colors"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call Us
+                </a>
+              </div>
             </div>
 
             {/* ── Ratings & Feedback ─────────────────── */}

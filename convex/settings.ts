@@ -6,7 +6,7 @@ export const DEFAULTS: Record<string, string> = {
   businessName: "Spot-On",
   businessTagline: "Fresh Juices & Salads",
   businessAddress: "",
-  businessPhone: "",
+  businessPhone: "08033999525",
   receiptFooter: "Thank you! Come again 🙏",
   defaultDeliveryFee: "500",
   expenseCategories: JSON.stringify([

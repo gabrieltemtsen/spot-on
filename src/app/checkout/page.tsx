@@ -9,7 +9,8 @@ import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/store/cart";
 import { formatPrice } from "@/lib/menu";
-import { Loader2, MapPin, Store, CheckCircle2, Copy, Check, Banknote, Upload, X, ImageIcon } from "lucide-react";
+import { DEFAULT_HELP_PHONE, getWhatsAppHelpUrl } from "@/lib/support";
+import { Loader2, MapPin, Store, CheckCircle2, Copy, Check, Banknote, Upload, X, ImageIcon, MessageCircle } from "lucide-react";
 
 const JOS_LOCATIONS = [
   { name: "Rayfield", fee: 2000 },
@@ -368,8 +369,17 @@ export default function CheckoutPage() {
                         <p className="text-xs text-gray-500 mt-3">⚡ After transferring, fill in the fields below so we can confirm your payment.</p>
                       </div>
                     ) : (
-                      <div className="bg-amber-900/20 border border-amber-500/30 rounded-xl p-4 text-amber-300 text-sm">
-                        ⚠️ Bank details not set up yet. Please contact us for transfer details.
+                      <div className="bg-amber-900/20 border border-amber-500/30 rounded-xl p-4 text-amber-300 text-sm space-y-2">
+                        <p>⚠️ Bank details not set up yet. Please contact our help line on WhatsApp for transfer details.</p>
+                        <a
+                          href={getWhatsAppHelpUrl("Hi Spot-On! Please send me your bank transfer details for my order.", settings?.businessPhone)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[#25D366] hover:underline font-semibold text-xs"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          WhatsApp {settings?.businessPhone?.trim() || DEFAULT_HELP_PHONE}
+                        </a>
                       </div>
                     )}
 
@@ -465,6 +475,17 @@ export default function CheckoutPage() {
                 {form.paymentMethod === "transfer" && (
                   <p className="text-xs text-center text-gray-500">Your order will be confirmed once we verify your transfer.</p>
                 )}
+                <div className="pt-2 border-t border-white/10 text-center">
+                  <a
+                    href={getWhatsAppHelpUrl("Hi Spot-On! I need help placing my order.", settings?.businessPhone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-[#25D366] transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                    Need help? WhatsApp {settings?.businessPhone?.trim() || DEFAULT_HELP_PHONE}
+                  </a>
+                </div>
               </div>
             </div>
           </form>

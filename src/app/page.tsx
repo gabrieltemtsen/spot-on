@@ -2,7 +2,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CartDrawer from "@/components/CartDrawer";
 import Link from "next/link";
-import { ArrowRight, Zap, Leaf, Clock } from "lucide-react";
+import { ArrowRight, Zap, Leaf, Clock, MessageCircle } from "lucide-react";
+import { DEFAULT_HELP_PHONE, getWhatsAppHelpUrl } from "@/lib/support";
 
 export default function Home() {
   return (
@@ -55,6 +56,17 @@ export default function Home() {
       <footer className="border-t border-white/10 py-10 px-4 text-center text-gray-500 text-sm">
         <p className="text-white font-bold text-lg mb-2">🍊 Spot-On</p>
         <p>Fresh Juices · Smoothies · Salads · Made Daily</p>
+        <div className="mt-4">
+          <a
+            href={getWhatsAppHelpUrl("Hi Spot-On! I need help.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] text-xs font-semibold transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Need help? WhatsApp Help Line: {DEFAULT_HELP_PHONE}
+          </a>
+        </div>
         <p className="mt-4 text-xs">© {new Date().getFullYear()} Spot-On. All rights reserved.</p>
       </footer>
     </main>
